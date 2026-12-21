@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CARTA PARA LOS REYES</title>
+
+  <!-- Tipografías elegantes y navideñas desde Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Iconos Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* =====================================================================
+       VARIABLES DE COLOR (Paleta navideña sofisticada)
+       ===================================================================== */
+    :root {
+      --green-dark: #0b2b26;
+      --green-mid: #123c34;
+      --green-glow: #1b5449;
+      --red-wine: #8b1e24;
+      --red-bright: #a6262e;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --white: #ffffff;
+      --cream: #fdfbf7;
+      --text-dark: #142823;
+      --text-muted: #4b5e58;
+      --shadow-soft: 0 20px 50px rgba(5, 20, 17, 0.45);
+      --transition-speed: 0.6s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at center, var(--green-mid) 0%, var(--green-dark) 100%);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    /* =====================================================================
+       CAPA DE NIEVE Y LUCES CÁLIDAS DE FONDO (CSS animado)
+       ===================================================================== */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 1rem;
+      animation: fall linear infinite;
+      user-select: none;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 0.85; }
+      90% { opacity: 0.85; }
+      100% {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Guirnalda de luces cálidas en la parte superior */
+    .lights-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 1rem;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .light-bulb {
+      width: 10px;
+      height: 14px;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      background: var(--gold-light);
+      box-shadow: 0 0 12px 3px rgba(243, 229, 171, 0.75);
+      animation: twinkle 2.4s ease-in-out infinite alternate;
+      position: relative;
+      top: -2px;
+    }
+
+    .light-bulb:nth-child(3n) {
+      background: #ffb4a2;
+      box-shadow: 0 0 12px 3px rgba(166, 38, 46, 0.7);
+      animation-delay: 0.7s;
+    }
+
+    .light-bulb:nth-child(3n + 1) {
+      animation-delay: 1.4s;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.4; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* =====================================================================
+       CONTENEDOR PRINCIPAL DE DIAPOSITIVAS
+       ===================================================================== */
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem 5.5rem 1.5rem;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      max-width: 1120px;
+      height: calc(100vh - 8.5rem);
+      max-height: 640px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(24px) scale(0.98);
+      transition: opacity var(--transition-speed) ease, transform var(--transition-speed) ease, visibility var(--transition-speed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      z-index: 10;
+    }
+
+    /* =====================================================================
+       DIAPOSITIVA 1: PORTADA MÁGICA
+       ===================================================================== */
+    .slide-cover {
+      background: radial-gradient(circle at 50% 40%, #17493f 0%, var(--green-dark) 75%);
+      border: 2px solid rgba(212, 175, 55, 0.65);
+      flex-direction: column;
+      text-align: center;
+      padding: 3rem 2rem;
+      position: relative;
+    }
+
+    .cover-inner-border {
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(243, 229, 171, 0.25);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    .cover-stars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 1.75rem;
+      font-size: 1.25rem;
+    }
+
+    .cover-stars .main-star {
+      font-size: 2.5rem;
+      color: var(--gold-light);
+      text-shadow: 0 0 22px rgba(243, 229, 171, 0.8);
+      animation: starPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes starPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.15) rotate(8deg); }
+    }
+
+    .gold-divider {
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 1.75rem auto;
+    }
+
+    .cover-title {
+      font-family: 'Cinzel', 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6.2vw, 4.9rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1.15;
+      color: var(--white);
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45), 0 0 32px rgba(212, 175, 55, 0.35);
+      max-width: 900px;
+    }
+
+    .cover-diamond-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      margin: 2rem 0 1.5rem 0;
+    }
+
+    .cover-diamond-row .line {
+      width: 72px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .cover-diamond-row .line.right {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .cover-diamond-row .diamond {
+      width: 12px;
+      height: 12px;
+      background: var(--red-bright);
+      border: 1px solid var(--gold-light);
+      transform: rotate(45deg);
+      box-shadow: 0 0 12px rgba(166, 38, 46, 0.8);
+    }
+
+    .cover-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+    }
+
+    .cover-icons-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2.5rem;
+      font-size: 1.4rem;
+      color: var(--gold);
+    }
+
+    .cover-icons-bottom .gift-icon {
+      color: var(--red-bright);
+      filter: drop-shadow(0 0 8px rgba(166, 38, 46, 0.5));
+      font-size: 1.7rem;
+    }
+
+    /* =====================================================================
+       DIAPOSITIVAS DE PRODUCTO (Split elegante)
+       ===================================================================== */
+    .slide-product {
+      background: var(--cream);
+      color: var(--text-dark);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .slide-product.reverse .product-visual {
+      order: -1;
+    }
+
+    .product-info {
+      padding: 3rem 3.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .product-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--red-wine);
+      margin-bottom: 0.75rem;
+    }
+
+    .product-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+      font-weight: 700;
+      color: var(--green-dark);
+      line-height: 1.2;
+      margin-bottom: 0.9rem;
+    }
+
+    .product-rule {
+      width: 56px;
+      height: 3px;
+      background: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .product-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .product-specs {
+      list-style: none;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .product-specs li {
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .product-specs li i {
+      color: var(--gold);
+      font-size: 0.85rem;
+      width: 16px;
+      text-align: center;
+    }
+
+    .btn-shop {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      align-self: flex-start;
+      padding: 0.9rem 1.75rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--red-wine) 0%, var(--red-bright) 100%);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      border: 1px solid rgba(243, 229, 171, 0.4);
+      box-shadow: 0 10px 24px rgba(139, 30, 36, 0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-shop:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(139, 30, 36, 0.45);
+      background: linear-gradient(135deg, var(--red-bright) 0%, #bf2c35 100%);
+    }
+
+    .product-visual {
+      background: linear-gradient(145deg, #ffffff 0%, #f4efe3 100%);
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-visual::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .product-img {
+      position: relative;
+      z-index: 2;
+      max-width: 100%;
+      max-height: 410px;
+      object-fit: contain;
+      border-radius: 16px;
+      filter: drop-shadow(0 16px 28px rgba(11, 43, 38, 0.16));
+      transition: transform 0.4s ease;
+    }
+
+    .slide.active .product-img:hover {
+      transform: scale(1.04);
+    }
+
+    /* =====================================================================
+       DIAPOSITIVA 7: SPLIT NEGRO Y BLANCO (Camiseta Zara)
+       ===================================================================== */
+    .slide-split-bw {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 2px solid var(--gold);
+      position: relative;
+    }
+
+    .bw-half {
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .bw-black {
+      background: #111111;
+      color: var(--white);
+    }
+
+    .bw-white {
+      background: #ffffff;
+      color: #111111;
+    }
+
+    .bw-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .bw-black .bw-label {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--gold-light);
+    }
+
+    .bw-white .bw-label {
+      border: 1px solid rgba(17, 17, 17, 0.25);
+      color: var(--green-dark);
+    }
+
+    .bw-overlay-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(11, 43, 38, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 2rem 2.25rem;
+      text-align: center;
+      color: var(--white);
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      z-index: 4;
+    }
+
+    .bw-overlay-card .product-tag {
+      color: var(--gold-light);
+      justify-content: center;
+    }
+
+    .bw-overlay-card .product-title {
+      color: var(--white);
+      font-size: 1.65rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .bw-overlay-card .product-desc {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 1.08rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .bw-overlay-card .btn-shop {
+      align-self: center;
+    }
+
+    /* =====================================================================
+       DIAPOSITIVA 8: DINERO (Estilo pegatina divertida)
+       ===================================================================== */
+    .slide-money {
+      background: linear-gradient(155deg, var(--cream) 0%, #f6efe0 100%);
+      color: var(--green-dark);
+      border: 2px solid var(--gold);
+      flex-direction: column;
+      text-align: center;
+      padding: 2.5rem 2rem;
+    }
+
+    .money-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.9rem, 3.8vw, 3rem);
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .money-sticker {
+      width: 170px;
+      height: 170px;
+      margin: 1rem auto 1.5rem auto;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 32px rgba(11, 43, 38, 0.14);
+      border: 6px solid var(--white);
+      outline: 3px dashed var(--gold);
+      animation: floatSticker 3s ease-in-out infinite;
+    }
+
+    @keyframes floatSticker {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    .money-message {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-weight: 600;
+      color: var(--text-dark);
+      max-width: 720px;
+      line-height: 1.45;
+      margin-top: 0.5rem;
+    }
+
+    /* =====================================================================
+       CONTROLES DE NAVEGACIÓN Y BARRA DE PROGRESO
+       ===================================================================== */
+    .controls {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      background: rgba(11, 43, 38, 0.88);
+      backdrop-filter: blur(10px);
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(243, 229, 171, 0.4);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold-light);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--gold);
+      color: var(--green-dark);
+      transform: scale(1.06);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      width: 26px;
+      border-radius: 999px;
+      background: var(--gold);
+    }
+
+    .progress-track {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      z-index: 30;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 12.5%;
+      background: linear-gradient(90deg, var(--red-bright), var(--gold), var(--gold-light));
+      transition: width 0.45s ease;
+    }
+
+    /* =====================================================================
+       DISEÑO RESPONSIVE (Móvil / Tablet)
+       ===================================================================== */
+    @media (max-width: 820px) {
+      .deck {
+        padding: 1.5rem 0.85rem 5.25rem 0.85rem;
+      }
+
+      .slide {
+        height: calc(100vh - 7.5rem);
+        max-height: none;
+        overflow-y: auto;
+      }
+
+      .slide-product,
+      .slide-split-bw {
+        grid-template-columns: 1fr;
+      }
+
+      .slide-product.reverse .product-visual {
+        order: 0;
+      }
+
+      .product-info {
+        padding: 1.75rem 1.5rem;
+      }
+
+      .product-visual {
+        padding: 1.5rem;
+        min-height: 210px;
+      }
+
+      .product-img {
+        max-height: 200px;
+      }
+
+      .bw-overlay-card {
+        position: static;
+        transform: none;
+        width: calc(100% - 2rem);
+        margin: -2rem auto 1.5rem auto;
+      }
+
+      .bw-half {
+        padding: 2rem 1rem 3rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Luces cálidas superiores -->
+  <div class="lights-bar" aria-hidden="true">
+    <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+    <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+    <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+    <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+  </div>
+
+  <!-- Contenedor donde JS genera los copos de nieve cayendo -->
+  <div class="snow-container" id="snowContainer" aria-hidden="true"></div>
+
+  <!-- Presentación de diapositivas -->
+  <main class="deck">
+
+    <!-- =================================================================
+         DIAPOSITIVA 1: PORTADA OBLIGATORIA
+         ================================================================= -->
+    <section class="slide slide-cover active" data-index="0">
+      <div class="cover-inner-border"></div>
+
+      <div class="cover-stars">
+        <i class="fa-regular fa-snowflake"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star main-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-regular fa-snowflake"></i>
+      </div>
+
+      <div class="gold-divider"></div>
+
+      <!-- Título exacto obligatorio -->
+      <h1 class="cover-title">CARTA PARA LOS REYES</h1>
+
+      <div class="cover-diamond-row">
+        <div class="line"></div>
+        <div class="diamond"></div>
+        <div class="line right"></div>
+      </div>
+
+      <p class="cover-subtitle">Ilusión, magia y deseos para esta Navidad</p>
+
+      <div class="cover-icons-bottom">
+        <i class="fa-solid fa-gift gift-icon"></i>
+        <i class="fa-solid fa-wand-sparkles"></i>
+        <i class="fa-regular fa-snowflake"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-gift gift-icon"></i>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         DIAPOSITIVA 2: CASIO MTP-1302 AZUL TIFFANY
+         ================================================================= -->
+    <section class="slide slide-product" data-index="1">
+      <div class="product-info">
+        <span class="product-tag"><i class="fa-regular fa-clock"></i> Relojería · Opción 1</span>
+        <h2 class="product-title">Casio MTP-1302<br>Azul Tiffany</h2>
+        <div class="product-rule"></div>
+        <p class="product-desc">Un clásico atemporal con el icónico color de esfera azul turquesa y acabados en acero inoxidable.</p>
+        <ul class="product-specs">
+          <li><i class="fa-solid fa-star"></i> <strong>Modelo:</strong> MTP-1302PD-2A2VEF</li>
+          <li><i class="fa-solid fa-star"></i> <strong>Correa:</strong> Acero inoxidable plateado</li>
+          <li><i class="fa-solid fa-star"></i> <strong>Resistencia:</strong> 50 metros al agua</li>
+        </ul>
+        <a class="btn-shop" href="https://www.amazon.es/Casio-Anal%C3%B3gico-Hombres-Inoxidable-MTP-1302PD-2A2VEF/dp/B0BRPD1FTX" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-amazon"></i> Ver en Amazon
+        </a>
+      </div>
+      <div class="product-visual">
+        <!-- REEMPLAZA ESTA URL POR TU FOTO LOCAL SI QUIERES (ej. src="fotos/casio-tiffany.jpg") -->
+        <img class="product-img"
+             src="https://www.casio.com/content/dam/casio/product-info/locales/pt/pt/timepiece/product/watch/M/MT/MTP/mtp-1302pd-2a2v/assets/MTP-1302PD-2A2V.png"
+             alt="Reloj Casio MTP-1302PD-2A2VEF Azul Tiffany"
+             onerror="this.src='https://placehold.co/420x420/0b2b26/f3e5ab?text=Casio+Tiffany'">
+      </div>
+    </section>
+
+    <!-- =================================================================
+         DIAPOSITIVA 3: CASIO MTP-1302 ESFERA AMARILLA / DORADA
+         ================================================================= -->
+    <section class="slide slide-product reverse" data-index="2">
+      <div class="product-info">
+        <span class="product-tag"><i class="fa-regular fa-clock"></i> Relojería · Opción 2</span>
+        <h2 class="product-title">Casio MTP-1302<br>Esfera Amarilla</h2>
+        <div class="product-rule"></div>
+        <p class="product-desc">Versión elegante con esfera amarilla/dorada mostaza que destaca por su estilo vintage y luminosidad.</p>
+        <ul class="product-specs">
+          <li><i class="fa-solid fa-star"></i> <strong>Modelo:</strong> MTP-1302PD-9AVEF Collection</li>
+          <li><i class="fa-solid fa-star"></i> <strong>Estilo:</strong> Esfera amarilla mostaza clásica</li>
+          <li><i class="fa-solid fa-star"></i> <strong>Función:</strong> Indicador de fecha integrado</li>
+        </ul>
+        <a class="btn-shop" href="https://www.amazon.es/CASIO-COLLECTION-Casio-MTP-1302PD-9AVEF-Reloj/dp/B0CT93D9VG" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-amazon"></i> Ver en Amazon
+        </a>
+      </div>
+      <div class="product-visual">
+        <!-- REEMPLAZA ESTA URL POR TU FOTO LOCAL SI QUIERES (ej. src="fotos/casio-amarillo.jpg") -->
+        <img class="product-img"
+             src="https://www.hsamuel.co.uk/productimages/processed/V-9168402_0_800.jpg?pristine=true"
+             alt="Reloj Casio MTP-1302PD-9AVEF Esfera Amarilla"
+             onerror="this.src='https://placehold.co/420x420/0b2b26/f3e5ab?text=Casio+Amarillo'">
+      </div>
+    </section>
+
+    <!-- =================================================================
+         DIAPOSITIVA 4: GAFAS DE SOL RAY-BAN WAYFARER
+         ================================================================= -->
+    <section class="slide slide-product" data-index="3">
+      <div class="product-info">
+        <span class="product-tag"><i class="fa-solid fa-glasses"></i> Accesorios</span>
+        <h2 class="product-title">Ray-Ban Wayfarer<br>Classic Black</h2>
+        <div class="product-rule"></div>
+        <p class="product-desc">Un icono indiscutible en gafas de sol con montura rectangular negra que combina con cualquier look.</p>
+        <ul class="product-specs">
+          <li><i class="fa-solid fa-star"></i> <strong>Diseño:</strong> Montura clásica negra</li>
+          <li><i class="fa-solid fa-star"></i> <strong>Lentes:</strong> Protección solar atemporal</li>
+        </ul>
+        <a class="btn-shop" href="https://www.amazon.es/Ray-Ban-Wayfarer-Gafas-Rectangulares-Black/dp/B016DEKFVK" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-amazon"></i> Ver en Amazon
+        </a>
+      </div>
+      <div class="product-visual">
+        <!-- REEMPLAZA ESTA URL POR TU FOTO LOCAL SI QUIERES (ej. src="fotos/rayban.jpg") -->
+        <img class="product-img"
+             src="https://images2.ray-ban.com//prod-onecp-record-files/pieyewear/36cb74ca-5fcd-4f57-9cd8-b35d00c6bc94/0RB2140__901_58__STD__shad__qt.png?impolicy=RB_Product_clone&width=700&bgc=%23f2f2f2"
+             alt="Gafas de sol Ray-Ban Wayfarer Classic Black"
+             onerror="this.src='https://placehold.co/420x420/0b2b26/f3e5ab?text=Ray-Ban+Wayfarer'">
+      </div>
+    </section>
+
+    <!-- =================================================================
+         DIAPOSITIVA 5: CAJA ORGANIZADORA PARA RELOJES SONGMICS
+         ================================================================= -->
+    <section class="slide slide-product reverse" data-index="4">
+      <div class="product-info">
+        <span class="product-tag"><i class="fa-solid fa-box-open"></i> Organización</span>
+        <h2 class="product-title">Caja para Relojes<br>SONGMICS</h2>
+        <div class="product-rule"></div>
+        <p class="product-desc">El lugar perfecto para guardar y proteger la colección de relojes con elegancia y orden.</p>
+        <ul class="product-specs">
+          <li><i class="fa-solid fa-star"></i> <strong>Modelo:</strong> JWB006K01</li>
+          <li><i class="fa-solid fa-star"></i> <strong>Capacidad:</strong> 6 compartimentos con almohadillas</li>
+          <li><i class="fa-solid fa-star"></i> <strong>Acabado:</strong> Tapa de cristal y estilo madera</li>
+        </ul>
+        <a class="btn-shop" href="https://www.amazon.es/SONGMICS-Relojes-Almacenamiento-Sint%C3%A9tico-JWB006K01/dp/B08B7VB9W6" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-amazon"></i> Ver en Amazon
+        </a>
+      </div>
+      <div class="product-visual">
+        <!-- REEMPLAZA ESTA URL POR TU FOTO LOCAL SI QUIERES (ej. src="fotos/caja-relojes.jpg") -->
+        <img class="product-img"
+             src="http://www.myessenza.eu/cdn/shop/files/JWB006K01-1.jpg?v=1795998201"
+             alt="Caja organizadora para relojes SONGMICS JWB006K01"
+             onerror="this.src='https://placehold.co/420x420/0b2b26/f3e5ab?text=Caja+SONGMICS'">
+      </div>
+    </section>
+
+    <!-- =================================================================
+         DIAPOSITIVA 6: GORRA NEW ERA CHICAGO WHITE SOX 59FIFTY
+         ================================================================= -->
+    <section class="slide slide-product" data-index="5">
+      <div class="product-info">
+        <span class="product-tag"><i class="fa-solid fa-hat-cowboy-side"></i> Accesorios</span>
+        <h2 class="product-title">Gorra New Era<br>59FIFTY Negra</h2>
+        <div class="product-rule"></div>
+        <p class="product-desc">Gorra oficial de los Chicago White Sox en negro con bordado blanco en relieve.</p>
+        <ul class="product-specs">
+          <li><i class="fa-solid fa-star"></i> <strong>Equipo:</strong> Chicago White Sox</li>
+          <li><i class="fa-solid fa-star"></i> <strong>Silueta:</strong> 59FIFTY clásica</li>
+        </ul>
+        <a class="btn-shop" href="https://www.amazon.es/New-Era-Chicago-59Fifty-Basecap/dp/B08SY4RPQV" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-amazon"></i> Ver en Amazon
+        </a>
+      </div>
+      <div class="product-visual">
+        <!-- REEMPLAZA ESTA URL POR TU FOTO LOCAL SI QUIERES (ej. src="fotos/gorra-new-era.jpg") -->
+        <img class="product-img"
+             src="https://www.neweracap.eu/cdn/shop/files/60425203.jpg?v=1795543768&width=1946"
+             alt="Gorra New Era Chicago White Sox 59FIFTY Negra"
+             onerror="this.src='https://placehold.co/420x420/0b2b26/f3e5ab?text=New+Era+59FIFTY'">
+      </div>
+    </section>
+
+    <!-- =================================================================
+         DIAPOSITIVA 7: CAMISETA SLIM FIT ZARA (SPLIT NEGRA Y BLANCA)
+         ================================================================= -->
+    <section class="slide slide-split-bw" data-index="6">
+      <div class="bw-half bw-black">
+        <span class="bw-label">Negra</span>
+        <!-- REEMPLAZA POR TU FOTO DE CAMISETA NEGRA SI QUIERES -->
+        <i class="fa-solid fa-shirt" style="font-size: 7rem; color: #2d2d2d; filter: drop-shadow(0 0 1px rgba(255,255,255,0.45));"></i>
+      </div>
+      <div class="bw-half bw-white">
+        <span class="bw-label">Blanca</span>
+        <!-- REEMPLAZA POR TU FOTO DE CAMISETA BLANCA SI QUIERES -->
+        <i class="fa-solid fa-shirt" style="font-size: 7rem; color: #f0f0f0; filter: drop-shadow(0 0 1px rgba(0,0,0,0.45));"></i>
+      </div>
+
+      <!-- Tarjeta central sobre la división mitad negra / mitad blanca -->
+      <div class="bw-overlay-card">
+        <span class="product-tag"><i class="fa-solid fa-shirt"></i> Moda Básica</span>
+        <h2 class="product-title">Camiseta Slim Fit<br>Negra y Blanca</h2>
+        <p class="product-desc">Básicos imprescindibles de Zara en corte slim fit, tanto en color negro como en blanco.</p>
+        <a class="btn-shop" href="https://www.zara.com/es/es/camiseta-slim-fit-basica--01-p05584401.html?v1=605300965" target="_blank" rel="noopener noreferrer">
+          <i class="fa-solid fa-bag-shopping"></i> Ver en Zara
+        </a>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         DIAPOSITIVA 8: DINERO, QUE NUNCA VIENE MAL
+         ================================================================= -->
+    <section class="slide slide-money" data-index="7">
+      <span class="product-tag" style="margin-bottom:0.5rem;"><i class="fa-solid fa-coins"></i> Un detalle extra</span>
+      <h2 class="money-title">Dinero , que nunca viene mal</h2>
+      <div class="gold-divider" style="margin: 0.75rem auto 1rem auto;"></div>
+
+      <!-- Ilustración / emoji estilo pegatina divertida -->
+      <div class="money-sticker" aria-label="Emoji pidiendo dinero con humor">
+        <svg viewBox="0 0 140 140" width="130" height="130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Carita estilo caricatura -->
+          <circle cx="70" cy="68" r="46" fill="#ffd93b" stroke="#2d2d2d" stroke-width="4"/>
+          <!-- Gorra / boina simpática -->
+          <path d="M24 52 C28 24, 108 18, 118 46 C95 36, 48 38, 24 52 Z" fill="#6b4f3a" stroke="#2d2d2d" stroke-width="4"/>
+          <path d="M18 52 C42 42, 92 40, 120 48" stroke="#2d2d2d" stroke-width="4" fill="none"/>
+          <!-- Ojos brillantes -->
+          <ellipse cx="52" cy="66" rx="8" ry="10" fill="#ffffff" stroke="#2d2d2d" stroke-width="3"/>
+          <ellipse cx="88" cy="66" rx="8" ry="10" fill="#ffffff" stroke="#2d2d2d" stroke-width="3"/>
+          <circle cx="53" cy="68" r="4.5" fill="#1e293b"/>
+          <circle cx="89" cy="68" r="4.5" fill="#1e293b"/>
+          <circle cx="54.5" cy="65.5" r="1.8" fill="#ffffff"/>
+          <circle cx="90.5" cy="65.5" r="1.8" fill="#ffffff"/>
+          <!-- Sonrisa pícara -->
+          <path d="M50 86 Q70 104 90 86" fill="#8b1e24" stroke="#2d2d2d" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Platito con billetes y monedas -->
+          <ellipse cx="70" cy="116" rx="34" ry="10" fill="#cbd5e1" stroke="#2d2d2d" stroke-width="3.5"/>
+          <rect x="48" y="102" width="22" height="12" rx="2" transform="rotate(-14 48 102)" fill="#22c55e" stroke="#166534" stroke-width="2"/>
+          <circle cx="82" cy="112" r="7" fill="#facc15" stroke="#854d0e" stroke-width="2"/>
+          <circle cx="70" cy="114" r="6" fill="#fde047" stroke="#854d0e" stroke-width="2"/>
+          <text x="80" y="115" font-size="8" font-weight="bold" fill="#854d0e">€</text>
+        </svg>
+      </div>
+
+      <p class="money-message">Estas son cosas que se me han ocurrido pero tambien quiero saber que se os puede ocurrir a vosotros</p>
+    </section>
+
+  </main>
+
+  <!-- Controles inferiores de navegación -->
+  <nav class="controls" aria-label="Controles de diapositivas">
+    <button class="nav-btn" id="prevBtn" aria-label="Diapositiva anterior">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <div class="dots" id="dotsContainer"></div>
+    <button class="nav-btn" id="nextBtn" aria-label="Siguiente diapositiva">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </nav>
+
+  <!-- Barra de progreso inferior -->
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const dotsContainer = document.getElementById('dotsContainer');
+      const progressFill = document.getElementById('progressFill');
+      let current = 0;
+
+      // Crear indicadores (puntos) según el número de diapositivas
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.className = 'dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Ir a diapositiva ' + (idx + 1));
+        dot.addEventListener('click', () => goToSlide(idx));
+        dotsContainer.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsContainer.querySelectorAll('.dot'));
+
+      function updateUI() {
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === slides.length - 1;
+        progressFill.style.width = (((current + 1) / slides.length) * 100) + '%';
+      }
+
+      function goToSlide(index) {
+        if (index < 0 || index >= slides.length) return;
+        current = index;
+        updateUI();
+      }
+
+      prevBtn.addEventListener('click', () => goToSlide(current - 1));
+      nextBtn.addEventListener('click', () => goToSlide(current + 1));
+
+      // Navegación con flechas del teclado
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') goToSlide(current + 1);
+        if (e.key === 'ArrowLeft') goToSlide(current - 1);
+      });
+
+      // Generar copos de nieve animados en el fondo
+      const snowContainer = document.getElementById('snowContainer');
+      const flakes = ['❄', '❅', '✦', '•'];
+      for (let i = 0; i < 36; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        flake.textContent = flakes[i % flakes.length];
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.fontSize = (0.65 + Math.random() * 0.9) + 'rem';
+        flake.style.animationDuration = (6 + Math.random() * 9) + 's';
+        flake.style.animationDelay = (Math.random() * 8) + 's';
+        snowContainer.appendChild(flake);
+      }
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
